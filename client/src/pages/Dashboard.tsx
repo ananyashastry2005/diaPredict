@@ -99,6 +99,11 @@ export default function Dashboard() {
           <Button variant="ghost" className="w-full justify-start gap-2" onClick={() => setLocation('/education')}>
             <Stethoscope className="w-4 h-4" /> Symptoms & Risks
           </Button>
+          {step === 'result' && (
+            <Button variant="ghost" className="w-full justify-start gap-2 text-slate-600" onClick={handlePrint}>
+              <Printer className="w-4 h-4" /> Print Report
+            </Button>
+          )}
         </nav>
         <div className="p-4 border-t border-slate-100">
           <Button variant="outline" className="w-full justify-start gap-2 text-slate-500" onClick={() => setLocation('/')}>
