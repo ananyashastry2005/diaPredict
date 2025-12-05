@@ -117,9 +117,11 @@ export default function Dashboard() {
               <h1 className="text-3xl font-bold text-slate-900">Patient Diagnostics</h1>
               <p className="text-slate-500 mt-2">Enter patient metrics for AI-powered diabetes risk assessment.</p>
             </div>
-            <div className="text-right hidden sm:block">
-              <div className="text-sm font-medium text-slate-900">Dr. Alex Morgan</div>
-              <div className="text-xs text-slate-500">Endocrinology Dept.</div>
+            <div className="text-right">
+              <div className="hidden sm:block">
+                <div className="text-sm font-medium text-slate-900">Dr. Alex Morgan</div>
+                <div className="text-xs text-slate-500">Endocrinology Dept.</div>
+              </div>
               {step === 'result' && (
                 <Button 
                   variant="outline" 
@@ -257,11 +259,21 @@ export default function Dashboard() {
                         <CardTitle className={`text-3xl ${result.isDiabetic ? 'text-destructive' : 'text-emerald-600'}`}>
                           {result.isDiabetic ? 'High Risk Detected' : 'Low Risk Detected'}
                         </CardTitle>
-                        <CardDescription className="text-base">
-                          {result.isDiabetic 
-                            ? 'The patient shows strong indicators of Diabetes based on the provided metrics.' 
-                            : 'The patient vitals are within a healthy range, showing low probability of Diabetes.'}
-                        </CardDescription>
+                        <div className="flex justify-between items-start gap-4">
+                          <CardDescription className="text-base">
+                            {result.isDiabetic 
+                              ? 'The patient shows strong indicators of Diabetes based on the provided metrics.' 
+                              : 'The patient vitals are within a healthy range, showing low probability of Diabetes.'}
+                          </CardDescription>
+                          <Button 
+                            variant="ghost" 
+                            size="icon" 
+                            className="sm:hidden no-print shrink-0"
+                            onClick={handlePrint}
+                          >
+                            <Printer className="w-5 h-5 text-slate-500" />
+                          </Button>
+                        </div>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-4">
