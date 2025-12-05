@@ -135,3 +135,43 @@
 .dark .glass-panel {
   @apply bg-slate-950/80 border-white/10;
 }
+
+@media print {
+  aside, 
+  button, 
+  .no-print,
+  header {
+    display: none !important;
+  }
+
+  main {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .card-shadow {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Ensure result card takes full width */
+  .md\:col-span-7 {
+    width: 100% !important;
+    grid-column: span 12 !important;
+  }
+  
+  /* Hide input form in print if we only want results, 
+     but keeping it might be useful for context. 
+     Let's keep the inputs but make them look read-only/flat */
+  input {
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+}
